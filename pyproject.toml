@@ -7,15 +7,16 @@ name = "smartmigrate"
 version = "0.1.0"
 description = "DAG-based schema migration engine for SQLAlchemy — rename-aware, risk-annotated, offline-capable."
 readme = "README.md"
-license = { file = "LICENSE" }
+license = "MIT"
+license-files = ["LICENSE"]
 authors = [
   { name = "Ulku Bayraktar" }
 ]
 keywords = ["migration", "sqlalchemy", "database", "schema", "alembic", "dag"]
 classifiers = [
   "Development Status :: 4 - Beta",
-  "Intended Audience :: Developers",
   "License :: OSI Approved :: MIT License",
+  "Intended Audience :: Developers",
   "Programming Language :: Python :: 3",
   "Programming Language :: Python :: 3.9",
   "Programming Language :: Python :: 3.10",
