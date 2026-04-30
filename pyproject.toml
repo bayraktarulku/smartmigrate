@@ -1,0 +1,62 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "smartmigrate"
+version = "0.1.0"
+description = "DAG-based schema migration engine for SQLAlchemy — rename-aware, risk-annotated, offline-capable."
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [
+  { name = "Ulku Bayraktar" }
+]
+keywords = ["migration", "sqlalchemy", "database", "schema", "alembic", "dag"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Database",
+  "Topic :: Software Development :: Libraries :: Python Modules",
+]
+requires-python = ">=3.9"
+dependencies = [
+  "sqlalchemy>=1.4",
+  "pydantic>=1.9,<3",
+  "networkx>=2.6",
+  "typer>=0.9",
+  "rich>=13.0",
+  "pymysql>=1.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=7.0",
+  "pytest-cov>=4.0",
+]
+postgresql = [
+  "psycopg2-binary>=2.9",
+]
+
+[project.scripts]
+smartmigrate = "smartmigrate.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/bayraktarulku/smartmigrate"
+Repository = "https://github.com/bayraktarulku/smartmigrate"
+Issues = "https://github.com/bayraktarulku/smartmigrate/issues"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["smartmigrate*"]
+exclude = ["tests*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--import-mode=importlib"
+
